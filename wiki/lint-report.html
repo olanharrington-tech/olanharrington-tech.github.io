@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><title>Wiki Health Report — First Pass</title><meta charset="utf-8"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted Grotesk:wght@400;700&amp;family=Source Sans Pro:ital,wght@0,400;0,600;1,400;1,600&amp;family=IBM Plex Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="UK Government Strategy Web"/><meta property="og:title" content="Wiki Health Report — First Pass"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Wiki Health Report — First Pass"/><meta name="twitter:description" content="Wiki Health Report — First Pass Generated: 2026-04-15. Covers all 53 pages in wiki/."/><meta property="og:description" content="Wiki Health Report — First Pass Generated: 2026-04-15. Covers all 53 pages in wiki/."/><meta property="og:image:alt" content="Wiki Health Report — First Pass Generated: 2026-04-15. Covers all 53 pages in wiki/."/><meta property="og:image" content="https://olanharrington-tech.github.io/static/og-image.png"/><meta property="og:image:url" content="https://olanharrington-tech.github.io/static/og-image.png"/><meta name="twitter:image" content="https://olanharrington-tech.github.io/static/og-image.png"/><meta property="og:image:type" content="image/.png"/><meta property="twitter:domain" content="olanharrington-tech.github.io"/><meta property="og:url" content="https://olanharrington-tech.github.io/wiki/lint-report"/><meta property="twitter:url" content="https://olanharrington-tech.github.io/wiki/lint-report"/><link rel="icon" href="../static/icon.png"/><meta name="description" content="Wiki Health Report — First Pass Generated: 2026-04-15. Covers all 53 pages in wiki/."/><meta name="generator" content="Quartz"/><link href="../index.css" rel="stylesheet" type="text/css" data-persist="true"/><style>.expand-button {
+  position: absolute;
+  display: flex;
+  float: right;
+  padding: 0.4rem;
+  margin: 0.3rem;
+  right: 0;
+  color: var(--gray);
+  border-color: var(--dark);
+  background-color: var(--light);
+  border: 1px solid;
+  border-radius: 5px;
+  opacity: 0;
+  transition: 0.2s;
+}
+.expand-button > svg {
+  fill: var(--light);
+  filter: contrast(0.3);
+}
+.expand-button:hover {
+  cursor: pointer;
+  border-color: var(--secondary);
+}
+.expand-button:focus {
+  outline: 0;
+}
+
+pre:hover > .expand-button {
+  opacity: 1;
+  transition: 0.2s;
+}
+
+#mermaid-container {
+  position: fixed;
+  contain: layout;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: none;
+  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.5);
+}
+#mermaid-container.active {
+  display: inline-block;
+}
+#mermaid-container > #mermaid-space {
+  border: 1px solid var(--lightgray);
+  background-color: var(--light);
+  border-radius: 5px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 80vh;
+  width: 80vw;
+  overflow: hidden;
+}
+#mermaid-container > #mermaid-space > .mermaid-content {
+  position: relative;
+  transform-origin: 0 0;
+  transition: transform 0.1s ease;
+  overflow: visible;
+  min-height: 200px;
+  min-width: 200px;
+}
+#mermaid-container > #mermaid-space > .mermaid-content pre {
+  margin: 0;
+  border: none;
+}
+#mermaid-container > #mermaid-space > .mermaid-content svg {
+  max-width: none;
+  height: auto;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: var(--light);
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--lightgray);
+  background: var(--light);
+  color: var(--dark);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: var(--bodyFont);
+  transition: all 0.2s ease;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:hover {
+  background: var(--lightgray);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:active {
+  transform: translateY(1px);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:nth-child(2) {
+  width: auto;
+  padding: 0 12px;
+  font-size: 14px;
+}
+/*# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VSb290IjoiL1VzZXJzL29sYW5oYXJyaW5ndG9uL0RvY3VtZW50cy9PYnNpZGlhbi9VSyBHb3Zlcm5tZW50IFN0cmF0ZWd5IERvY3VtZW50cy9xdWFydHovcXVhcnR6L2NvbXBvbmVudHMvc3R5bGVzIiwic291cmNlcyI6WyJtZXJtYWlkLmlubGluZS5zY3NzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBOztBQUdGO0VBQ0U7RUFDQTs7QUFHRjtFQUNFOzs7QUFLRjtFQUNFO0VBQ0E7OztBQUlKO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTs7QUFFQTtFQUNFOztBQUdGO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBOztBQUdGO0VBQ0U7RUFDQTs7QUFJSjtFQUNFO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7O0FBR0Y7RUFDRTs7QUFJRjtFQUNFO0VBQ0E7RUFDQSIsInNvdXJjZXNDb250ZW50IjpbIi5leHBhbmQtYnV0dG9uIHtcbiAgcG9zaXRpb246IGFic29sdXRlO1xuICBkaXNwbGF5OiBmbGV4O1xuICBmbG9hdDogcmlnaHQ7XG4gIHBhZGRpbmc6IDAuNHJlbTtcbiAgbWFyZ2luOiAwLjNyZW07XG4gIHJpZ2h0OiAwOyAvLyBOT1RFOiByaWdodCB3aWxsIGJlIHNldCBpbiBtZXJtYWlkLmlubGluZS50c1xuICBjb2xvcjogdmFyKC0tZ3JheSk7XG4gIGJvcmRlci1jb2xvcjogdmFyKC0tZGFyayk7XG4gIGJhY2tncm91bmQtY29sb3I6IHZhcigtLWxpZ2h0KTtcbiAgYm9yZGVyOiAxcHggc29saWQ7XG4gIGJvcmRlci1yYWRpdXM6IDVweDtcbiAgb3BhY2l0eTogMDtcbiAgdHJhbnNpdGlvbjogMC4ycztcblxuICAmID4gc3ZnIHtcbiAgICBmaWxsOiB2YXIoLS1saWdodCk7XG4gICAgZmlsdGVyOiBjb250cmFzdCgwLjMpO1xuICB9XG5cbiAgJjpob3ZlciB7XG4gICAgY3Vyc29yOiBwb2ludGVyO1xuICAgIGJvcmRlci1jb2xvcjogdmFyKC0tc2Vjb25kYXJ5KTtcbiAgfVxuXG4gICY6Zm9jdXMge1xuICAgIG91dGxpbmU6IDA7XG4gIH1cbn1cblxucHJlIHtcbiAgJjpob3ZlciA+IC5leHBhbmQtYnV0dG9uIHtcbiAgICBvcGFjaXR5OiAxO1xuICAgIHRyYW5zaXRpb246IDAuMnM7XG4gIH1cbn1cblxuI21lcm1haWQtY29udGFpbmVyIHtcbiAgcG9zaXRpb246IGZpeGVkO1xuICBjb250YWluOiBsYXlvdXQ7XG4gIHotaW5kZXg6IDk5OTtcbiAgbGVmdDogMDtcbiAgdG9wOiAwO1xuICB3aWR0aDogMTAwdnc7XG4gIGhlaWdodDogMTAwdmg7XG4gIG92ZXJmbG93OiBoaWRkZW47XG4gIGRpc3BsYXk6IG5vbmU7XG4gIGJhY2tkcm9wLWZpbHRlcjogYmx1cig0cHgpO1xuICBiYWNrZ3JvdW5kOiByZ2JhKDAsIDAsIDAsIDAuNSk7XG5cbiAgJi5hY3RpdmUge1xuICAgIGRpc3BsYXk6IGlubGluZS1ibG9jaztcbiAgfVxuXG4gICYgPiAjbWVybWFpZC1zcGFjZSB7XG4gICAgYm9yZGVyOiAxcHggc29saWQgdmFyKC0tbGlnaHRncmF5KTtcbiAgICBiYWNrZ3JvdW5kLWNvbG9yOiB2YXIoLS1saWdodCk7XG4gICAgYm9yZGVyLXJhZGl1czogNXB4O1xuICAgIHBvc2l0aW9uOiBmaXhlZDtcbiAgICB0b3A6IDUwJTtcbiAgICBsZWZ0OiA1MCU7XG4gICAgdHJhbnNmb3JtOiB0cmFuc2xhdGUoLTUwJSwgLTUwJSk7XG4gICAgaGVpZ2h0OiA4MHZoO1xuICAgIHdpZHRoOiA4MHZ3O1xuICAgIG92ZXJmbG93OiBoaWRkZW47XG5cbiAgICAmID4gLm1lcm1haWQtY29udGVudCB7XG4gICAgICBwb3NpdGlvbjogcmVsYXRpdmU7XG4gICAgICB0cmFuc2Zvcm0tb3JpZ2luOiAwIDA7XG4gICAgICB0cmFuc2l0aW9uOiB0cmFuc2Zvcm0gMC4xcyBlYXNlO1xuICAgICAgb3ZlcmZsb3c6IHZpc2libGU7XG4gICAgICBtaW4taGVpZ2h0OiAyMDBweDtcbiAgICAgIG1pbi13aWR0aDogMjAwcHg7XG5cbiAgICAgIHByZSB7XG4gICAgICAgIG1hcmdpbjogMDtcbiAgICAgICAgYm9yZGVyOiBub25lO1xuICAgICAgfVxuXG4gICAgICBzdmcge1xuICAgICAgICBtYXgtd2lkdGg6IG5vbmU7XG4gICAgICAgIGhlaWdodDogYXV0bztcbiAgICAgIH1cbiAgICB9XG5cbiAgICAmID4gLm1lcm1haWQtY29udHJvbHMge1xuICAgICAgcG9zaXRpb246IGFic29sdXRlO1xuICAgICAgYm90dG9tOiAyMHB4O1xuICAgICAgcmlnaHQ6IDIwcHg7XG4gICAgICBkaXNwbGF5OiBmbGV4O1xuICAgICAgZ2FwOiA4cHg7XG4gICAgICBwYWRkaW5nOiA4cHg7XG4gICAgICBiYWNrZ3JvdW5kOiB2YXIoLS1saWdodCk7XG4gICAgICBib3JkZXI6IDFweCBzb2xpZCB2YXIoLS1saWdodGdyYXkpO1xuICAgICAgYm9yZGVyLXJhZGl1czogNnB4O1xuICAgICAgYm94LXNoYWRvdzogMCAycHggNHB4IHJnYmEoMCwgMCwgMCwgMC4xKTtcbiAgICAgIHotaW5kZXg6IDI7XG5cbiAgICAgIC5tZXJtYWlkLWNvbnRyb2wtYnV0dG9uIHtcbiAgICAgICAgZGlzcGxheTogZmxleDtcbiAgICAgICAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAgICAgICAganVzdGlmeS1jb250ZW50OiBjZW50ZXI7XG4gICAgICAgIHdpZHRoOiAzMnB4O1xuICAgICAgICBoZWlnaHQ6IDMycHg7XG4gICAgICAgIHBhZGRpbmc6IDA7XG4gICAgICAgIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgICAgIGJhY2tncm91bmQ6IHZhcigtLWxpZ2h0KTtcbiAgICAgICAgY29sb3I6IHZhcigtLWRhcmspO1xuICAgICAgICBib3JkZXItcmFkaXVzOiA0cHg7XG4gICAgICAgIGN1cnNvcjogcG9pbnRlcjtcbiAgICAgICAgZm9udC1zaXplOiAxNnB4O1xuICAgICAgICBmb250LWZhbWlseTogdmFyKC0tYm9keUZvbnQpO1xuICAgICAgICB0cmFuc2l0aW9uOiBhbGwgMC4ycyBlYXNlO1xuXG4gICAgICAgICY6aG92ZXIge1xuICAgICAgICAgIGJhY2tncm91bmQ6IHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgICAgIH1cblxuICAgICAgICAmOmFjdGl2ZSB7XG4gICAgICAgICAgdHJhbnNmb3JtOiB0cmFuc2xhdGVZKDFweCk7XG4gICAgICAgIH1cblxuICAgICAgICAvLyBTdHlsZSB0aGUgcmVzZXQgYnV0dG9uIGRpZmZlcmVudGx5XG4gICAgICAgICY6bnRoLWNoaWxkKDIpIHtcbiAgICAgICAgICB3aWR0aDogYXV0bztcbiAgICAgICAgICBwYWRkaW5nOiAwIDEycHg7XG4gICAgICAgICAgZm9udC1zaXplOiAxNHB4O1xuICAgICAgICB9XG4gICAgICB9XG4gICAgfVxuICB9XG59XG4iXX0= */</style><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../prescript.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../static/contentIndex.json").then(data => data.json())</script><link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://olanharrington-tech.github.io/index.xml"/></head><body data-slug="wiki/lint-report"><div id="quartz-root" class="page"><div id="quartz-body"><div class="left sidebar"><h2 class="page-title"><a href="..">UK Government Strategy Web</a></h2><div class="spacer mobile-only"></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 1rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search"><button class="search-button"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>Search</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="Search for something" placeholder="Search for something"/><div class="search-layout" data-preview="true"></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="Dark mode"><title>Dark mode</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="Light mode"><title>Light mode</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="Reader mode"><title>Reader mode</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div><div class="explorer" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a,b)=>!a.isFolder&amp;&amp;!b.isFolder||a.isFolder&amp;&amp;b.isFolder?a.displayName.localeCompare(b.displayName,void 0,{numeric:!0,sensitivity:\&quot;base\&quot;}):!a.isFolder&amp;&amp;b.isFolder?1:-1&quot;,&quot;filterFn&quot;:&quot;node=>node.slugSegment!==\&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;node=>node&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-137"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>Explorer</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-137" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#"></a></li></template><template id="template-folder"><li><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../wiki/">wiki</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>Wiki Health Report — First Pass</a></div></nav><h1 class="article-title">Wiki Health Report — First Pass</h1><p show-comma="true" class="content-meta"><time datetime="2026-04-14T23:00:00.000Z">15 Apr 2026</time><span>7 min read</span></p></div></div><article class="popover-hint"><h1 id="wiki-health-report--first-pass">Wiki Health Report — First Pass<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#wiki-health-report--first-pass" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<p>Generated: 2026-04-15. Covers all 53 pages in <code>wiki/</code>. Four categories: broken links, orphan pages, missing concept pages, and factual/consistency issues.</p>
+<hr/>
+<h2 id="1-broken-links-38-pages-referenced-but-not-created">1. Broken Links (38 pages referenced but not created)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#1-broken-links-38-pages-referenced-but-not-created" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>These wikilinks appear in page content or frontmatter but have no corresponding file. In Obsidian they will render as dead links.</p>
+<h3 id="priority-create-these-substantive-missing-pages">Priority: Create these (substantive missing pages)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#priority-create-these-substantive-missing-pages" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>These represent meaningful gaps — important commitments or concepts that are fully referenced but absent.</p>
+<h4 id="desnz-clean-power-capacity-commitments-5-missing">DESNZ clean power capacity commitments (5 missing)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#desnz-clean-power-capacity-commitments-5-missing" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>Referenced in <code>clean-power-2030.md</code> commitments list and <code>clean-power-2030-outcome.md</code>. Each is a trackable delivery commitment with a specific GW target.</p>
+<ul>
+<li><code>wiki/commitments/desnz-offshore-wind-43-50gw-2030.md</code></li>
+<li><code>wiki/commitments/desnz-onshore-wind-27-29gw-2030.md</code></li>
+<li><code>wiki/commitments/desnz-solar-45-47gw-2030.md</code></li>
+<li><code>wiki/commitments/desnz-battery-23-27gw-2030.md</code></li>
+<li><code>wiki/commitments/desnz-clean-power-2030.md</code> ← <strong>naming conflict</strong> — <code>[[desnz-clean-power-2030]]</code> is referenced in <code>climate-biodiversity-actions-2025.md</code> but the actual commitment page is named <code>desnz-clean-power-95pct-2030</code>. Either rename the page or replace the link. <strong>Recommended fix</strong>: replace <code>[[desnz-clean-power-2030]]</code> in <code>climate-biodiversity-actions-2025.md</code> with <code>[[desnz-clean-power-95pct-2030]]</code>.</li>
+</ul>
+<h4 id="defra-biodiversity-commitments-10-missing">Defra biodiversity commitments (10 missing)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#defra-biodiversity-commitments-10-missing" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>All referenced in <code>environmental-improvement-plan-2025.md</code> and <code>nature-recovery-2030.md</code> but no standalone commitment pages were created. Most important for delivery tracking:</p>
+<ul>
+<li><code>wiki/commitments/defra-30by30.md</code> — 30% land/sea by 2030 (statutory)</li>
+<li><code>wiki/commitments/defra-habitat-250kha-2030.md</code> — 250,000ha wildlife habitat by 2030 (statutory)</li>
+<li><code>wiki/commitments/defra-sssi-50pct-2030.md</code> — 50% SSSI features on track by 2030 (statutory)</li>
+<li><code>wiki/commitments/defra-woodland-43kha-2030.md</code> — 43,000ha woodland by 2030 (statutory)</li>
+<li><code>wiki/commitments/defra-agri-water-quality-12pct-2030.md</code> — 12% interim pollution reduction by 2030</li>
+<li><code>wiki/commitments/defra-lnrs-48-2025.md</code> — 48 LNRSs by end 2025 (see stale claim below)</li>
+<li><code>wiki/commitments/defra-farm-wildlife-double-2030.md</code></li>
+<li><code>wiki/commitments/defra-marine-49pct-2030.md</code></li>
+<li><code>wiki/commitments/defra-air-quality-30pct-2030.md</code></li>
+<li><code>wiki/commitments/defra-hedgerows-48km-2037.md</code></li>
+</ul>
+<h4 id="ea-flood-commitments-5-missing">EA flood commitments (5 missing)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#ea-flood-commitments-5-missing" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>Referenced in <code>fcerm-strategy-reports.md</code> and <code>flood-resilience-outcome.md</code>:</p>
+<ul>
+<li><code>wiki/commitments/ea-flood-protection-52k-properties.md</code> — 52,000 properties protected 2024-2026</li>
+<li><code>wiki/commitments/ea-10-5bn-flood-investment-2021-27.md</code> — £10.5bn programme</li>
+<li><code>wiki/commitments/ea-flood-asset-98pct-condition.md</code> — 98% asset condition target</li>
+<li><code>wiki/commitments/ea-flood-new-framework-april-2026.md</code> — new investment framework April 2026</li>
+<li><code>wiki/commitments/ea-nafra-100pct-coverage-summer-2026.md</code> — NaFRA 100% coverage</li>
+</ul>
+<h4 id="hmt-fiscalinfrastructure-commitments-8-missing">HMT fiscal/infrastructure commitments (8 missing)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#hmt-fiscalinfrastructure-commitments-8-missing" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>Referenced in <code>10yr-infrastructure-strategy.md</code> and <code>budget-spending-review-2025.md</code>:</p>
+<ul>
+<li><code>wiki/commitments/hmt-725bn-infra-decade.md</code></li>
+<li><code>wiki/commitments/hmt-rd-22-6bn-2029.md</code> — R&amp;D £22.6bn/yr by 2029-30</li>
+<li><code>wiki/commitments/hmt-affordable-homes-39bn.md</code> — £39bn Affordable Homes Programme</li>
+<li><code>wiki/commitments/hmt-sizewell-c-14-2bn.md</code> — £14.2bn for Sizewell C</li>
+<li><code>wiki/commitments/hmt-780-pipeline.md</code></li>
+<li><code>wiki/commitments/hmt-infra-hospital-6bn.md</code></li>
+<li><code>wiki/commitments/hmt-infra-schools-3bn.md</code></li>
+<li><code>wiki/commitments/hmt-infra-prisons-600m.md</code></li>
+</ul>
+<h4 id="mhclg-commitments-2-missing">MHCLG commitments (2 missing)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#mhclg-commitments-2-missing" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li><code>wiki/commitments/mhclg-150-infra-decisions.md</code> — 150 major infrastructure decisions by Parliament end</li>
+<li><code>wiki/commitments/mhclg-nature-restoration-fund.md</code> — NRF delivery</li>
+</ul>
+<h4 id="other-missing-commitments-5">Other missing commitments (5)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#other-missing-commitments-5" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li><code>wiki/commitments/dhsc-nhs-29bn-increase.md</code> — referenced in <code>budget-spending-review-2025.md</code></li>
+<li><code>wiki/commitments/dwp-pathways-work.md</code> — referenced in <code>budget-spending-review-2025.md</code></li>
+<li><code>wiki/commitments/uk-net-zero-2050.md</code> — referenced in <code>climate-biodiversity-actions-2025.md</code></li>
+<li><code>wiki/commitments/uk-2035-ndc-81pct.md</code> — referenced in <code>climate-biodiversity-actions-2025.md</code></li>
+<li><code>wiki/commitments/defra-woodland-16-5pct-2050.md</code> — referenced in <code>climate-biodiversity-actions-2025.md</code></li>
+</ul>
+<h3 id="priority-add-as-stubs-or-resolve-by-renaming">Priority: Add as stubs or resolve by renaming<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#priority-add-as-stubs-or-resolve-by-renaming" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><code>nhs-waiting-times</code> — referenced in <code>10yr-infrastructure-strategy.md</code>. Either create <code>wiki/outcomes/nhs-waiting-times.md</code> or change the link to point to <code>[[dhsc-nhs-18-week-92pct]]</code>.</li>
+<li><code>defence-industrial-strategy</code> — referenced in <code>industrial-strategy-2025.md</code>. The content is covered by the defence sector plan section within <code>industrial-strategy-2025.md</code>. <strong>Fix</strong>: replace <code>[[defence-industrial-strategy]]</code> with <code>[[industrial-strategy-2025]]</code>.</li>
+<li><code>net-zero-2050</code> — referenced in <code>clean-power-2030-outcome.md</code>. No page exists. Either create a stub or link to <code>[[uk-net-zero-2050]]</code> (also missing) or absorb into <code>[[net-zero-clean-power]]</code> theme.</li>
+</ul>
+<hr/>
+<h2 id="2-naming-collision--critical">2. Naming Collision — CRITICAL<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2-naming-collision--critical" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p><code>[[circular-economy-waste]]</code> resolves to <strong>two different files</strong> in Obsidian:</p>
+<ul>
+<li><code>wiki/strategies/circular-economy-waste.md</code></li>
+<li><code>wiki/themes/circular-economy-waste.md</code></li>
+</ul>
+<p>Obsidian resolves ambiguous wikilinks by alphabetical or first-found match — unpredictable and will break graph view.</p>
+<p><strong>Fix</strong>: Rename the strategy page to <code>wiki/strategies/circular-economy-waste-policy.md</code> and update all references.</p>
+<p><strong>Affected links</strong> (update after rename):</p>
+<ul>
+<li><code>wiki/commitments/defra-residual-waste-287kg-2042.md</code> — has <code>[[circular-economy-waste]], [[circular-economy-waste]]</code> (also duplicated — remove one)</li>
+<li><code>wiki/strategies/target-delivery-plans.md</code></li>
+<li><code>wiki/entities/defra.md</code></li>
+<li><code>index.md</code> — update both entries</li>
+</ul>
+<hr/>
+<h2 id="3-orphan-pages-1-or-fewer-inbound-content-links">3. Orphan Pages (1 or fewer inbound content links)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#3-orphan-pages-1-or-fewer-inbound-content-links" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>These pages exist but are barely connected to the rest of the wiki.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Page</th><th>Inbound links</th><th>Fix</th></tr></thead><tbody><tr><td><code>commitments/dhsc-nhs-18-week-92pct</code></td><td>1 (index only)</td><td>Create <code>wiki/outcomes/nhs-waiting-times.md</code> and link to it; add to NHS entity stub or DHSC entity page</td></tr><tr><td><code>commitments/defra-residual-waste-287kg-2042</code></td><td>1</td><td>Link from <code>wiki/outcomes/residual-waste-reduction.md</code> (missing outcome page) and from <code>circular-economy-waste</code> theme</td></tr></tbody></table></div>
+<p><strong>Missing outcome page</strong>: <code>wiki/outcomes/residual-waste-reduction.md</code> — the residual waste target has a commitment page and a target delivery plan but no outcome page. Creates an orphaned commitment.</p>
+<hr/>
+<h2 id="4-concepts-without-dedicated-pages">4. Concepts Without Dedicated Pages<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#4-concepts-without-dedicated-pages" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>These terms appear across <strong>5 or more pages</strong> but have no wiki page of their own. Most are important enough to warrant at least a stub entity page.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Concept</th><th>Mentions</th><th>Recommended action</th></tr></thead><tbody><tr><td><strong>Skills England</strong></td><td>6+ pages</td><td>Create <code>wiki/entities/skills-england.md</code> — central to clean energy, IS-8, and defence workforce coordination</td></tr><tr><td><strong>DHSC</strong></td><td>3 pages</td><td>Create <code>wiki/entities/dhsc.md</code> — owns the NHS 18-week commitment; no entity page currently</td></tr><tr><td><strong>Environmental Land Management (ELM)</strong></td><td>15+ pages</td><td>Create <code>wiki/entities/elm.md</code> or a concept page — ELM (SFI + Countryside Stewardship + Landscape Recovery) is the primary delivery mechanism for nature recovery and water quality; currently described only within other pages</td></tr><tr><td><strong>Nature Restoration Fund (NRF)</strong></td><td>10+ pages</td><td>Create <code>wiki/entities/nature-restoration-fund.md</code> — new mechanism from PIA 2025; central to housing-biodiversity tension resolution</td></tr><tr><td><strong>Great British Energy</strong></td><td>3 pages</td><td>Create <code>wiki/entities/great-british-energy.md</code> stub — new public body; referenced in clean power delivery</td></tr><tr><td><strong>NESO (National Energy System Operator)</strong></td><td>4 pages</td><td>Create <code>wiki/entities/neso.md</code> stub — coordinates grid connection queue reform; critical to Clean Power 2030</td></tr><tr><td><strong>National Wealth Fund</strong></td><td>5 pages</td><td>Create <code>wiki/entities/national-wealth-fund.md</code> stub — £5.8bn in hydrogen, CCUS, ports, green steel</td></tr><tr><td><strong>Biodiversity Net Gain (BNG)</strong></td><td>8+ pages</td><td>Create <code>wiki/entities/biodiversity-net-gain.md</code> concept page — policy mechanism for housing and infrastructure development</td></tr><tr><td><strong>Strategic Spatial Energy Plan (SSEP)</strong></td><td>4 pages</td><td>Create a stub in <code>wiki/commitments/</code> or note in relevant pages — 2026 milestone; critical to resolving offshore wind siting</td></tr><tr><td><strong>Land Use Framework</strong></td><td>4 pages</td><td>Create stub — “late 2025” target; see stale claim below</td></tr></tbody></table></div>
+<hr/>
+<h2 id="5-factual-and-consistency-issues">5. Factual and Consistency Issues<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#5-factual-and-consistency-issues" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="5a-defence-spending-figure-25-vs-26-gdp">5a. Defence spending figure: 2.5% vs. 2.6% GDP<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#5a-defence-spending-figure-25-vs-26-gdp" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p><strong>Contradiction</strong>: The commitment page <code>mod-defence-spending-2-5pct-gdp-2027.md</code> consistently uses <strong>2.5% of GDP by 2027</strong> (from the Spring Statement, March 2025). The Spending Review (June 2025 — a later, authoritative document) upgrades this to <strong>2.6% GDP by 2027</strong>.</p>
+<p><strong>Current state</strong>:</p>
+<ul>
+<li>Spring Statement (March 2025): “2.5% by 2027”</li>
+<li>Spending Review (June 2025): “2.6% by 2027”</li>
+<li><code>mod-defence-spending-2-5pct-gdp-2027.md</code>: uses 2.5% throughout</li>
+</ul>
+<p><strong>Fix</strong>: Update the commitment page to reflect the Spending Review figure of 2.6%. Note the upward revision with a delivery history entry:</p>
+<pre><code>- [2025-06-11] Spending Review 2025: upgraded to 2.6% GDP by 2027 (from 2.5% in Spring Statement)
+</code></pre>
+<p>Consider renaming the page to <code>mod-defence-spending-2-6pct-gdp-2027.md</code> and updating all references.</p>
+<h3 id="5b-flood-properties-at-risk-55m-vs-63m">5b. Flood properties at risk: 5.5m vs. 6.3m<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#5b-flood-properties-at-risk-55m-vs-63m" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p><strong>Not a contradiction — an update</strong>: FCERM 2023-24 report states “~5.5 million homes and businesses at risk.” FCERM 2024-25 states “6.3 million.” The increase reflects NaFRA 2024’s new climate-adjusted risk modelling (December 2024). Pages use the more recent 6.3m figure correctly.</p>
+<p><strong>Action</strong>: Add a note to <code>fcerm-strategy-reports.md</code> explaining the upward revision came from NaFRA 2024’s improved methodology — otherwise the figure change across annual reports looks like a discrepancy.</p>
+<h3 id="5c-desnz-clean-power-2030-vs-desnz-clean-power-95pct-2030">5c. desnz-clean-power-2030 vs. desnz-clean-power-95pct-2030<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#5c-desnz-clean-power-2030-vs-desnz-clean-power-95pct-2030" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p><strong>Broken link</strong>: <code>climate-biodiversity-actions-2025.md</code> references <code>[[desnz-clean-power-2030]]</code>. The actual commitment page is <code>desnz-clean-power-95pct-2030.md</code>. This is a dangling link.</p>
+<p><strong>Fix</strong>: In <code>wiki/strategies/climate-biodiversity-actions-2025.md</code>, change <code>[[desnz-clean-power-2030]]</code> to <code>[[desnz-clean-power-95pct-2030]]</code>.</p>
+<h3 id="5d-self-referential-link-in-circular-economy-waste-strategy">5d. Self-referential link in circular-economy-waste strategy<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#5d-self-referential-link-in-circular-economy-waste-strategy" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p><code>wiki/strategies/circular-economy-waste.md</code> has <code>[[circular-economy-waste]]</code> in its own <code>related:</code> frontmatter, which links to itself (or to the theme page — see naming collision above). Remove the self-reference; replace with <code>[[circular-economy-waste-policy]]</code> → <code>[[net-zero-clean-power]]</code> or other relevant link once renamed.</p>
+<h3 id="5e-duplicate-link-in-defra-residual-waste-287kg-2042md">5e. Duplicate link in defra-residual-waste-287kg-2042.md<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#5e-duplicate-link-in-defra-residual-waste-287kg-2042md" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>The <code>related:</code> frontmatter contains <code>[[circular-economy-waste]], [[circular-economy-waste]]</code> — duplicated. Remove one.</p>
+<hr/>
+<h2 id="6-potentially-stale-claims-milestones-not-confirmed-as-delivered">6. Potentially Stale Claims (Milestones Not Confirmed as Delivered)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#6-potentially-stale-claims-milestones-not-confirmed-as-delivered" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>These commitments had deadlines in late 2025 or early 2026. The sources don’t confirm delivery, and no subsequent source has updated their status.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Claim</th><th>Source</th><th>Deadline</th><th>Status in wiki</th><th>Action</th></tr></thead><tbody><tr><td>Land Use Framework published</td><td><code>climate-biodiversity-actions-2025.md</code></td><td>”Late 2025”</td><td>Not tracked</td><td>Create <code>wiki/commitments/defra-land-use-framework.md</code>; mark status: unknown; add open question to <code>farming-land-use.md</code> theme</td></tr><tr><td>48 LNRSs covering all England</td><td><code>environmental-improvement-plan-2025.md</code></td><td>End 2025</td><td>Referenced as future</td><td>Create <code>wiki/commitments/defra-lnrs-48-2025.md</code>; status: unknown; add open question</td></tr><tr><td>Circular Economy Growth Plan</td><td><code>circular-economy-waste.md</code></td><td>”Early 2026&quot;</td><td>&quot;Expected”</td><td>Update theme page open questions section to flag as unconfirmed</td></tr><tr><td>Strategic Spatial Energy Plan</td><td><code>clean-power-2030.md</code></td><td>”2026 milestone”</td><td>Referenced</td><td>Add to <code>net-zero-clean-power.md</code> open questions</td></tr><tr><td>Water White Paper Transition Plan</td><td><code>water-sector-reform.md</code></td><td>”2026”</td><td>Flagged as critical</td><td>Add to <code>water-flooding.md</code> open questions</td></tr><tr><td>Farming Roadmap</td><td><code>farming-rural-policy-2025.md</code></td><td>”Later in 2026”</td><td>Tracked</td><td>OK — correctly marked as future</td></tr></tbody></table></div>
+<hr/>
+<h2 id="7-structural-gaps">7. Structural Gaps<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#7-structural-gaps" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="missing-outcome-page">Missing outcome page<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#missing-outcome-page" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><code>wiki/outcomes/residual-waste-reduction.md</code> — The Residual Waste TDP has a strategy page, a commitment page, and a theme — but no outcome page. The commitment <code>defra-residual-waste-287kg-2042</code> is effectively orphaned from the outcome layer.</li>
+</ul>
+<h3 id="missing-entity-pages">Missing entity pages<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#missing-entity-pages" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><code>wiki/entities/dhsc.md</code> — owns the NHS 18-week commitment; no entity page</li>
+<li><code>wiki/entities/skills-england.md</code> — mentioned across 6+ pages as the coordination body for workforce; no page</li>
+<li><code>wiki/entities/great-british-energy.md</code> — new public body; referenced in clean power delivery</li>
+</ul>
+<h3 id="hub-pages-to-strengthen">Hub pages to strengthen<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#hub-pages-to-strengthen" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>Pages with high inbound link counts that could do more synthesis work:</p>
+<ul>
+<li><code>defra</code> (30 inbound links) — already comprehensive; consider adding a “key tensions summary” section</li>
+<li><code>environmental-improvement-plan-2025</code> (20 links) — already comprehensive</li>
+<li><code>budget-spending-review-2025</code> (18 links) — already comprehensive</li>
+</ul>
+<hr/>
+<h2 id="fix-priority-order">Fix Priority Order<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#fix-priority-order" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Priority</th><th>Fix</th><th>Effort</th></tr></thead><tbody><tr><td>🔴 Critical</td><td>Resolve <code>circular-economy-waste</code> naming collision</td><td>Low — rename strategy file</td></tr><tr><td>🔴 Critical</td><td>Fix <code>[[desnz-clean-power-2030]]</code> broken link</td><td>Low — one line edit</td></tr><tr><td>🔴 High</td><td>Update defence spending figure to 2.6% (Spending Review)</td><td>Low — update one page</td></tr><tr><td>🟡 High</td><td>Create missing Defra biodiversity commitment pages (10)</td><td>Medium</td></tr><tr><td>🟡 High</td><td>Create <code>wiki/outcomes/residual-waste-reduction.md</code></td><td>Low</td></tr><tr><td>🟡 High</td><td>Create entity stubs: DHSC, Skills England, Great British Energy, NESO</td><td>Low-medium</td></tr><tr><td>🟡 High</td><td>Create <code>wiki/entities/elm.md</code> and <code>wiki/entities/nature-restoration-fund.md</code></td><td>Medium — these are central concepts</td></tr><tr><td>🟠 Medium</td><td>Create EA flood commitment pages (5)</td><td>Low each</td></tr><tr><td>🟠 Medium</td><td>Create HMT commitment pages (8)</td><td>Low each</td></tr><tr><td>🟠 Medium</td><td>Flag stale “late 2025” milestones with status: unknown</td><td>Low</td></tr><tr><td>🟢 Low</td><td>Create DESNZ capacity commitment pages (4)</td><td>Low each</td></tr><tr><td>🟢 Low</td><td>Remove duplicate link in defra-residual-waste-287kg-2042</td><td>Trivial</td></tr><tr><td>🟢 Low</td><td>Add NaFRA methodology note to fcerm-strategy-reports</td><td>Low</td></tr></tbody></table></div>
+<hr/>
+<h2 id="summary-stats">Summary Stats<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#summary-stats" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Metric</th><th>Count</th></tr></thead><tbody><tr><td>Total wiki pages</td><td>53</td></tr><tr><td>Broken links (pages referenced but missing)</td><td>38</td></tr><tr><td>Naming collisions</td><td>1 (circular-economy-waste)</td></tr><tr><td>Orphan pages (≤1 inbound link)</td><td>2</td></tr><tr><td>Missing outcome page</td><td>1</td></tr><tr><td>Missing entity pages (high priority)</td><td>3</td></tr><tr><td>Missing concept/mechanism pages</td><td>5</td></tr><tr><td>Factual issues requiring correction</td><td>2 (defence %, broken link)</td></tr><tr><td>Stale milestone claims to flag</td><td>5</td></tr></tbody></table></div></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="graph"><h3>Graph View</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div><div class="toc desktop-only"><button type="button" class="toc-header" aria-controls="toc-116" aria-expanded="true"><h3>Table of Contents</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-1" class="toc-content overflow"><li class="depth-0"><a href="#wiki-health-report--first-pass" data-for="wiki-health-report--first-pass">Wiki Health Report — First Pass</a></li><li class="depth-1"><a href="#1-broken-links-38-pages-referenced-but-not-created" data-for="1-broken-links-38-pages-referenced-but-not-created">1. Broken Links (38 pages referenced but not created)</a></li><li class="depth-2"><a href="#priority-create-these-substantive-missing-pages" data-for="priority-create-these-substantive-missing-pages">Priority: Create these (substantive missing pages)</a></li><li class="depth-2"><a href="#priority-add-as-stubs-or-resolve-by-renaming" data-for="priority-add-as-stubs-or-resolve-by-renaming">Priority: Add as stubs or resolve by renaming</a></li><li class="depth-1"><a href="#2-naming-collision--critical" data-for="2-naming-collision--critical">2. Naming Collision — CRITICAL</a></li><li class="depth-1"><a href="#3-orphan-pages-1-or-fewer-inbound-content-links" data-for="3-orphan-pages-1-or-fewer-inbound-content-links">3. Orphan Pages (1 or fewer inbound content links)</a></li><li class="depth-1"><a href="#4-concepts-without-dedicated-pages" data-for="4-concepts-without-dedicated-pages">4. Concepts Without Dedicated Pages</a></li><li class="depth-1"><a href="#5-factual-and-consistency-issues" data-for="5-factual-and-consistency-issues">5. Factual and Consistency Issues</a></li><li class="depth-2"><a href="#5a-defence-spending-figure-25-vs-26-gdp" data-for="5a-defence-spending-figure-25-vs-26-gdp">5a. Defence spending figure: 2.5% vs. 2.6% GDP</a></li><li class="depth-2"><a href="#5b-flood-properties-at-risk-55m-vs-63m" data-for="5b-flood-properties-at-risk-55m-vs-63m">5b. Flood properties at risk: 5.5m vs. 6.3m</a></li><li class="depth-2"><a href="#5c-desnz-clean-power-2030-vs-desnz-clean-power-95pct-2030" data-for="5c-desnz-clean-power-2030-vs-desnz-clean-power-95pct-2030">5c. desnz-clean-power-2030 vs. desnz-clean-power-95pct-2030</a></li><li class="depth-2"><a href="#5d-self-referential-link-in-circular-economy-waste-strategy" data-for="5d-self-referential-link-in-circular-economy-waste-strategy">5d. Self-referential link in circular-economy-waste strategy</a></li><li class="depth-2"><a href="#5e-duplicate-link-in-defra-residual-waste-287kg-2042md" data-for="5e-duplicate-link-in-defra-residual-waste-287kg-2042md">5e. Duplicate link in defra-residual-waste-287kg-2042.md</a></li><li class="depth-1"><a href="#6-potentially-stale-claims-milestones-not-confirmed-as-delivered" data-for="6-potentially-stale-claims-milestones-not-confirmed-as-delivered">6. Potentially Stale Claims (Milestones Not Confirmed as Delivered)</a></li><li class="depth-1"><a href="#7-structural-gaps" data-for="7-structural-gaps">7. Structural Gaps</a></li><li class="depth-2"><a href="#missing-outcome-page" data-for="missing-outcome-page">Missing outcome page</a></li><li class="depth-2"><a href="#missing-entity-pages" data-for="missing-entity-pages">Missing entity pages</a></li><li class="depth-2"><a href="#hub-pages-to-strengthen" data-for="hub-pages-to-strengthen">Hub pages to strengthen</a></li><li class="depth-1"><a href="#fix-priority-order" data-for="fix-priority-order">Fix Priority Order</a></li><li class="depth-1"><a href="#summary-stats" data-for="summary-stats">Summary Stats</a></li><li class="overflow-end"></li></ul></div></div><footer class><p>Created with <a href="https://quartz.jzhao.xyz/">Quartz v4.5.2</a> © 2026</p><ul><li><a href="https://github.com/jackyzha0/quartz">GitHub</a></li><li><a href="https://discord.gg/cRFFHYye7t">Discord Community</a></li></ul></footer></div></div></body><script type="application/javascript" data-persist="true">function n(){let t=this.parentElement;t.classList.toggle("is-collapsed");let e=t.getElementsByClassName("callout-content")[0];if(!e)return;let l=t.classList.contains("is-collapsed");e.style.gridTemplateRows=l?"0fr":"1fr"}function c(){let t=document.getElementsByClassName("callout is-collapsible");for(let e of t){let l=e.getElementsByClassName("callout-title")[0],s=e.getElementsByClassName("callout-content")[0];if(!l||!s)continue;l.addEventListener("click",n),window.addCleanup(()=>l.removeEventListener("click",n));let o=e.classList.contains("is-collapsed");s.style.gridTemplateRows=o?"0fr":"1fr"}}document.addEventListener("nav",c);
+</script><script type="module" data-persist="true">function E(a,e){if(!a)return;function t(o){o.target===this&&(o.preventDefault(),o.stopPropagation(),e())}function n(o){o.key.startsWith("Esc")&&(o.preventDefault(),e())}a?.addEventListener("click",t),window.addCleanup(()=>a?.removeEventListener("click",t)),document.addEventListener("keydown",n),window.addCleanup(()=>document.removeEventListener("keydown",n))}function f(a){for(;a.firstChild;)a.removeChild(a.firstChild)}var m=class{constructor(e,t){this.container=e;this.content=t;this.setupEventListeners(),this.setupNavigationControls(),this.resetTransform()}isDragging=!1;startPan={x:0,y:0};currentPan={x:0,y:0};scale=1;MIN_SCALE=.5;MAX_SCALE=3;cleanups=[];setupEventListeners(){let e=this.onMouseDown.bind(this),t=this.onMouseMove.bind(this),n=this.onMouseUp.bind(this),o=this.onTouchStart.bind(this),r=this.onTouchMove.bind(this),i=this.onTouchEnd.bind(this),s=this.resetTransform.bind(this);this.container.addEventListener("mousedown",e),document.addEventListener("mousemove",t),document.addEventListener("mouseup",n),this.container.addEventListener("touchstart",o,{passive:!1}),document.addEventListener("touchmove",r,{passive:!1}),document.addEventListener("touchend",i),window.addEventListener("resize",s),this.cleanups.push(()=>this.container.removeEventListener("mousedown",e),()=>document.removeEventListener("mousemove",t),()=>document.removeEventListener("mouseup",n),()=>this.container.removeEventListener("touchstart",o),()=>document.removeEventListener("touchmove",r),()=>document.removeEventListener("touchend",i),()=>window.removeEventListener("resize",s))}cleanup(){for(let e of this.cleanups)e()}setupNavigationControls(){let e=document.createElement("div");e.className="mermaid-controls";let t=this.createButton("+",()=>this.zoom(.1)),n=this.createButton("-",()=>this.zoom(-.1)),o=this.createButton("Reset",()=>this.resetTransform());e.appendChild(n),e.appendChild(o),e.appendChild(t),this.container.appendChild(e)}createButton(e,t){let n=document.createElement("button");return n.textContent=e,n.className="mermaid-control-button",n.addEventListener("click",t),window.addCleanup(()=>n.removeEventListener("click",t)),n}onMouseDown(e){e.button===0&&(this.isDragging=!0,this.startPan={x:e.clientX-this.currentPan.x,y:e.clientY-this.currentPan.y},this.container.style.cursor="grabbing")}onMouseMove(e){this.isDragging&&(e.preventDefault(),this.currentPan={x:e.clientX-this.startPan.x,y:e.clientY-this.startPan.y},this.updateTransform())}onMouseUp(){this.isDragging=!1,this.container.style.cursor="grab"}onTouchStart(e){if(e.touches.length!==1)return;this.isDragging=!0;let t=e.touches[0];this.startPan={x:t.clientX-this.currentPan.x,y:t.clientY-this.currentPan.y}}onTouchMove(e){if(!this.isDragging||e.touches.length!==1)return;e.preventDefault();let t=e.touches[0];this.currentPan={x:t.clientX-this.startPan.x,y:t.clientY-this.startPan.y},this.updateTransform()}onTouchEnd(){this.isDragging=!1}zoom(e){let t=Math.min(Math.max(this.scale+e,this.MIN_SCALE),this.MAX_SCALE),n=this.content.getBoundingClientRect(),o=n.width/2,r=n.height/2,i=t-this.scale;this.currentPan.x-=o*i,this.currentPan.y-=r*i,this.scale=t,this.updateTransform()}updateTransform(){this.content.style.transform=`translate(${this.currentPan.x}px, ${this.currentPan.y}px) scale(${this.scale})`}resetTransform(){let t=this.content.querySelector("svg").getBoundingClientRect(),n=t.width/this.scale,o=t.height/this.scale;this.scale=1,this.currentPan={x:(this.container.clientWidth-n)/2,y:(this.container.clientHeight-o)/2},this.updateTransform()}},T=["--secondary","--tertiary","--gray","--light","--lightgray","--highlight","--dark","--darkgray","--codeFont"],y;document.addEventListener("nav",async()=>{let e=document.querySelector(".center").querySelectorAll("code.mermaid");if(e.length===0)return;y||=await import("https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.esm.min.mjs");let t=y.default,n=new WeakMap;for(let r of e)n.set(r,r.innerText);async function o(){for(let s of e){s.removeAttribute("data-processed");let c=n.get(s);c&&(s.innerHTML=c)}let r=T.reduce((s,c)=>(s[c]=window.getComputedStyle(document.documentElement).getPropertyValue(c),s),{}),i=document.documentElement.getAttribute("saved-theme")==="dark";t.initialize({startOnLoad:!1,securityLevel:"loose",theme:i?"dark":"base",themeVariables:{fontFamily:r["--codeFont"],primaryColor:r["--light"],primaryTextColor:r["--darkgray"],primaryBorderColor:r["--tertiary"],lineColor:r["--darkgray"],secondaryColor:r["--secondary"],tertiaryColor:r["--tertiary"],clusterBkg:r["--light"],edgeLabelBackground:r["--highlight"]}}),await t.run({nodes:e})}await o(),document.addEventListener("themechange",o),window.addCleanup(()=>document.removeEventListener("themechange",o));for(let r=0;r<e.length;r++){let v=function(){let g=l.querySelector("#mermaid-space"),h=l.querySelector(".mermaid-content");if(!h)return;f(h);let w=i.querySelector("svg").cloneNode(!0);h.appendChild(w),l.classList.add("active"),g.style.cursor="grab",u=new m(g,h)},M=function(){l.classList.remove("active"),u?.cleanup(),u=null},i=e[r],s=i.parentElement,c=s.querySelector(".clipboard-button"),d=s.querySelector(".expand-button"),p=window.getComputedStyle(c),L=c.offsetWidth+parseFloat(p.marginLeft||"0")+parseFloat(p.marginRight||"0");d.style.right=`calc(${L}px + 0.3rem)`,s.prepend(d);let l=s.querySelector("#mermaid-container");if(!l)return;let u=null;d.addEventListener("click",v),E(l,M),window.addCleanup(()=>{u?.cleanup(),d.removeEventListener("click",v)})}});
+</script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script src="../postscript.js" type="module" data-persist="true"></script></html>

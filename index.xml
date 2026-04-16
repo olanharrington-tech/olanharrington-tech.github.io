@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+    <channel>
+      <title>UK Government Strategy Web</title>
+      <link>https://olanharrington-tech.github.io</link>
+      <description>Last 10 notes on UK Government Strategy Web</description>
+      <generator>Quartz -- quartz.jzhao.xyz</generator>
+      <item>
+    <title>index</title>
+    <link>https://olanharrington-tech.github.io/</link>
+    <guid>https://olanharrington-tech.github.io/</guid>
+    <description><![CDATA[ Wiki Index Catalog of all pages in the UK Government Strategy Wiki. Updated on every ingest. ]]></description>
+    <pubDate>Wed, 15 Apr 2026 16:04:48 GMT</pubDate>
+  </item><item>
+    <title>log</title>
+    <link>https://olanharrington-tech.github.io/log</link>
+    <guid>https://olanharrington-tech.github.io/log</guid>
+    <description><![CDATA[ Wiki Log Append-only record of all ingests, queries, and lint passes. ]]></description>
+    <pubDate>Wed, 15 Apr 2026 16:03:59 GMT</pubDate>
+  </item><item>
+    <title>10yr-infra-working-paper-2025</title>
+    <link>https://olanharrington-tech.github.io/raw/core-strategy/10yr-infra-working-paper-2025</link>
+    <guid>https://olanharrington-tech.github.io/raw/core-strategy/10yr-infra-working-paper-2025</guid>
+    <description><![CDATA[ 10 Year Infrastructure Strategy Working Paper Source: www.gov.uk/government/publications/10-year-infrastructure-strategy-working-paper Fetched: 2026-04-14 Published: 26 January 2025 (last updated 27 June 2025) Author: HM Treasury Summary Consultation working paper outlining the government’s approach... ]]></description>
+    <pubDate>Wed, 15 Apr 2026 06:28:20 GMT</pubDate>
+  </item><item>
+    <title>nista-annual-report-2024-25</title>
+    <link>https://olanharrington-tech.github.io/raw/core-strategy/nista-annual-report-2024-25</link>
+    <guid>https://olanharrington-tech.github.io/raw/core-strategy/nista-annual-report-2024-25</guid>
+    <description><![CDATA[ NISTA Annual Report 2024-25 Source: www.gov.uk/government/publications/nista-annual-report-2024-2025/nista-annual-report-2024-25 Fetched: 2026-04-14 Published: 11 August 2025 Summary The National Infrastructure and Service Transformation Authority (NISTA) annual report presents oversight of the Gove... ]]></description>
+    <pubDate>Wed, 15 Apr 2026 06:28:20 GMT</pubDate>
+  </item><item>
+    <title>infra-pipeline-2023</title>
+    <link>https://olanharrington-tech.github.io/raw/core-strategy/infra-pipeline-2023</link>
+    <guid>https://olanharrington-tech.github.io/raw/core-strategy/infra-pipeline-2023</guid>
+    <description><![CDATA[ National Infrastructure and Construction Pipeline 2023 Source: www.gov.uk/government/publications/national-infrastructure-and-construction-pipeline-2023 Fetched: 2026-04-14 Published: 2 February 2024 Published by: Infrastructure and Projects Authority and HM Treasury Summary A forward-looking overvi... ]]></description>
+    <pubDate>Wed, 15 Apr 2026 06:28:20 GMT</pubDate>
+  </item><item>
+    <title>10yr-infra-strategy-2025</title>
+    <link>https://olanharrington-tech.github.io/raw/core-strategy/10yr-infra-strategy-2025</link>
+    <guid>https://olanharrington-tech.github.io/raw/core-strategy/10yr-infra-strategy-2025</guid>
+    <description><![CDATA[ UK Infrastructure: A 10 Year Strategy Source: www.gov.uk/government/publications/uk-infrastructure-a-10-year-strategy Fetched: 2026-04-14 Published: 19 June 2025 Published by: HM Treasury and National Infrastructure and Service Transformation Authority Summary The government’s long-term plan address... ]]></description>
+    <pubDate>Wed, 15 Apr 2026 06:28:20 GMT</pubDate>
+  </item><item>
+    <title>circular-economy-package-statement</title>
+    <link>https://olanharrington-tech.github.io/raw/circular-economy-waste/circular-economy-package-statement</link>
+    <guid>https://olanharrington-tech.github.io/raw/circular-economy-waste/circular-economy-package-statement</guid>
+    <description><![CDATA[ Circular Economy Package Policy Statement Source: www.gov.uk/government/publications/circular-economy-package-policy-statement Fetched: 2026-04-14 Published: 30 July 2020 Departments: Defra; Scottish Government; Welsh Government; Northern Ireland DAERA Purpose Outlines the UK’s approach to implement... ]]></description>
+    <pubDate>Wed, 15 Apr 2026 06:28:20 GMT</pubDate>
+  </item><item>
+    <title>waste-prevention-programme-2023</title>
+    <link>https://olanharrington-tech.github.io/raw/circular-economy-waste/waste-prevention-programme-2023</link>
+    <guid>https://olanharrington-tech.github.io/raw/circular-economy-waste/waste-prevention-programme-2023</guid>
+    <description><![CDATA[ Waste Prevention Programme for England: Maximising Resources, Minimising Waste Source: www.gov.uk/government/publications/waste-prevention-programme-for-england-maximising-resources-minimising-waste Fetched: 2026-04-14 Published: 28 July 2023 (updated 10 August 2023) Department: Defra Applies to: En... ]]></description>
+    <pubDate>Wed, 15 Apr 2026 06:28:20 GMT</pubDate>
+  </item><item>
+    <title>resources-waste-strategy-2018</title>
+    <link>https://olanharrington-tech.github.io/raw/circular-economy-waste/resources-waste-strategy-2018</link>
+    <guid>https://olanharrington-tech.github.io/raw/circular-economy-waste/resources-waste-strategy-2018</guid>
+    <description><![CDATA[ Resources and Waste Strategy for England Source: www.gov.uk/government/publications/resources-and-waste-strategy-for-england Fetched: 2026-04-14 Published: 18 December 2018 Department: Defra and Environment Agency Key Objectives Preserve material resources through waste minimisation, resource effici... ]]></description>
+    <pubDate>Wed, 15 Apr 2026 06:28:20 GMT</pubDate>
+  </item><item>
+    <title>spending-review-2025</title>
+    <link>https://olanharrington-tech.github.io/raw/spending-fiscal/spending-review-2025</link>
+    <guid>https://olanharrington-tech.github.io/raw/spending-fiscal/spending-review-2025</guid>
+    <description><![CDATA[ Spending Review 2025 Source: www.gov.uk/government/publications/spending-review-2025-document/spending-review-2025-html Fetched: 2026-04-14 Published: 11 June 2025 (last modified 30 June 2025) Author: HM Treasury Summary SR25 establishes departmental budgets through 2028-29 for day-to-day spending a... ]]></description>
+    <pubDate>Wed, 15 Apr 2026 06:28:20 GMT</pubDate>
+  </item>
+    </channel>
+  </rss>
