@@ -31,5 +31,5 @@ git push -f origin gh-pages
 rm -rf "$SCRIPT_DIR/public/.git"
 
 echo ""
-echo "Done! Your site will be live at https://olanharrington.github.io in a minute or two."
+echo "Done! Your site will be live at https://olanharrington-tech.github.io in a minute or two."
 echo "(First deploy may take up to 10 minutes for GitHub to activate Pages.)"
